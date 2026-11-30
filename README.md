@@ -4,7 +4,8 @@
 
 Hi, I'm Soumyadeep, a software engineer.
 
-By day I work on an AEC product, mostly on the backend. In my spare time I build small things for people who don't love software: a brain simulator that shows how dementia spreads, an exercise coach for older adults, and a lightweight pubsub service.
+By day I work on an AEC product, mostly on the backend. I've created a lightweight pub/sub message broker for small scale applications that require real-time messaging and persistence.
+In my spare time I build small things for people who don't love software: a brain simulator that shows how dementia spreads, and an exercise coach for older adults.
 
 Outside work I play guitar, basketball and cricket, and cook things I've never cooked before.
 

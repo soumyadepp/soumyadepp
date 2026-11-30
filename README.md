@@ -2,7 +2,7 @@
   <img src=".github/profile/banner.png" alt="Building software that people who don’t love software can still use. Soumyadeep Ghosh, soumyadepp.com" width="100%">
 </a>
 
-Hi, I'm Soumyadeep, a software engineer in Ahmedabad.
+Hi, I'm Soumyadeep, a software engineer.
 
 By day I work on an AEC product, mostly on the backend. In my spare time I build small things for people who don't love software: a brain simulator that shows how dementia spreads, an exercise coach for older adults, and a lightweight pubsub service.
 

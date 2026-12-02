@@ -130,7 +130,7 @@ export const CHAPTERS: Chapter[] = [
     href: "/projects",
     kicker: "Work",
     title: "Projects I built from the first commit.",
-    line: "A message broker in Rust, a brain simulator, an exercise guide for older adults, and more.",
+    line: "A self-hosted realtime server in Rust, a brain simulator, an exercise guide for older adults, and more.",
     action: "See the projects",
     images: [
       {
@@ -259,6 +259,7 @@ export const WORK_PAGE = {
   copied: "Copied",
   post: "Read how it works",
   live: "Open the live demo",
+  site: "Docs and quickstart",
   next: "Next project",
   of: "of",
   back: "All work",

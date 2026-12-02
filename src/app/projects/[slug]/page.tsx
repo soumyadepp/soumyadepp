@@ -129,6 +129,15 @@ export default async function ProjectPage({ params }: Props) {
                 <span aria-hidden="true">↗</span>
               </a>
             )}
+            {project.site && (
+              <a
+                href={project.site}
+                className="flex justify-between border-t border-line py-4 font-semibold hover:opacity-70"
+              >
+                <span>{WORK_PAGE.site}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
             {project.post && (
               <Link
                 href={`/blogs/${project.post}`}

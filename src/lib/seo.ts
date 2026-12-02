@@ -195,9 +195,11 @@ export function projectSchema(project: {
   year: string;
   github?: string;
   live?: string;
+  site?: string;
   install?: { href: string }[];
 }) {
   const elsewhere = [
+    ...(project.site ? [project.site] : []),
     ...(project.live ? [project.live] : []),
     ...(project.install ?? []).map((item) => item.href),
   ];

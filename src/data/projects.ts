@@ -38,6 +38,7 @@ export type Project = {
   post?: string;
   github?: string;
   live?: string;
+  site?: string;
   install?: Install[];
 };
 
@@ -47,43 +48,60 @@ export const projects: Project[] = [
     name: "PopSub",
     cover: "/images/blog/building-popsub/cover.svg",
     summary:
-      "A WebSocket publish/subscribe broker in Rust with topic logs, durable sessions and at-least-once delivery, and client libraries for Rust, TypeScript, Python and Go.",
-    why: "Developers who need reliable message distribution often do not need the operations that come with a full message platform. PopSub is one binary and a data directory, with a JSON protocol any language can speak.",
+      "A self-hosted realtime server in Rust. When a user's connection drops, they get every message they missed, in order, once they're back.",
+    why: "Hosted realtime services deliver a message to whoever is connected at that moment and keep no history, so a phone that loses signal loses the message. PopSub writes every message to its own disk before sending it, and a client that reconnects carries on from the last one it saw. It is one binary and a data directory, with client libraries for TypeScript, Python, Go and Rust and a JSON protocol anything else can speak.",
     features: [
       {
-        name: "Topic logs",
-        line: "Every message gets a sequence number, so subscribers replay history and resume without gaps or repeats.",
+        name: "Users get what they missed",
+        line: "Every message gets a number in its topic's log. A client that reconnects or restarts carries on from the last number it saw, with no gaps and no repeats.",
       },
       {
-        name: "At-least-once",
-        line: "QoS 1 messages are acknowledged per subscriber and retried, then stalled or sent to a dead-letter topic.",
+        name: "Stored before it's sent",
+        line: "Each message is written to disk before any subscriber gets it, so a server crash never loses a message someone already saw.",
       },
       {
-        name: "Durable sessions",
-        line: "Subscriptions and positions survive disconnects, application restarts and server restarts.",
+        name: "Delivery confirmed per user",
+        line: "With QoS 1 each subscriber acknowledges each message and PopSub resends until it does. Messages that keep failing go to a dead-letter topic.",
       },
       {
-        name: "Wildcards and groups",
-        line: "Subscribe to orders/#, or split a topic across an account's group of workers.",
+        name: "Wildcards and worker groups",
+        line: "Subscribe to orders/# to get every order topic, or share a topic across a group of workers so each message goes to one of them.",
       },
       {
-        name: "Users and permissions",
-        line: "Per-topic access, Argon2id passwords, JWTs and rate limits, managed on a running server.",
+        name: "Tokens from your backend",
+        line: "Your app signs a short-lived token listing the topics a user may read and write. You don't create PopSub accounts for your users.",
       },
       {
-        name: "Four client libraries",
-        line: "Rust, TypeScript, Python and Go, each held to one shared scenario suite, with runnable examples.",
+        name: "Clients for four languages",
+        line: "The TypeScript, Python, Go and Rust clients reconnect, resubscribe, renew tokens, acknowledge and drop duplicates for you. All four pass the same test suite.",
       },
     ],
     stack: ["Rust", "Tokio", "WebSocket", "TypeScript", "Python", "Go"],
-    status: "Released, v0.2.0",
+    status: "Released, v0.4.0",
     year: "2026",
     featured: true,
     mode: "broker",
     grade: GRADES.sodium,
     frameLabel: "Trails converging on a broker and fanning out to subscribers",
+    screens: [
+      {
+        src: "/images/projects/popsub/home.jpg",
+        alt: "popsub.dev: the headline 'Publish once. Every user catches up.' above a terminal where a stopped subscriber restarts and prints the two messages it missed",
+        width: 1512,
+        height: 793,
+        span: "wide",
+      },
+      {
+        src: "/images/projects/popsub/quickstart.jpg",
+        alt: "The quickstart on popsub.dev: numbered steps to start the server, create an account and subscribe from your language",
+        width: 1512,
+        height: 793,
+        span: "wide",
+      },
+    ],
     post: "building-popsub",
     github: "https://github.com/soumyadepp/popsub",
+    site: "https://popsub.dev",
     install: [
       {
         name: "Rust",
@@ -111,14 +129,14 @@ export const projects: Project[] = [
         name: "Go",
         logo: "/images/logos/go.svg",
         registry: "Go modules",
-        command: "go get github.com/soumyadepp/popsub/clients/go",
+        command: "go get github.com/soumyadepp/popsub/clients/go@latest",
         href: "https://pkg.go.dev/github.com/soumyadepp/popsub/clients/go",
       },
       {
         name: "Server",
         logo: "/images/logos/docker.svg",
         registry: "ghcr.io",
-        command: "docker pull ghcr.io/soumyadepp/popsub:0.2",
+        command: "docker pull ghcr.io/soumyadepp/popsub:0.4",
         href: "https://github.com/soumyadepp/popsub/pkgs/container/popsub",
         wide: true,
       },
